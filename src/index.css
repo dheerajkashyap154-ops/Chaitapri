@@ -1,0 +1,848 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #080706;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.scene {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #080706;
+}
+
+.scene-image {
+  position: absolute;
+  inset: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  display: block;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* =========================================
+   VIGNETTE
+   ========================================= */
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 42%,
+    rgba(0, 0, 0, 0.16) 72%,
+    rgba(0, 0, 0, 0.48) 100%
+  );
+}
+
+/* =========================================
+   GRAIN
+   ========================================= */
+
+.grain {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+  animation: grain 0.22s steps(2) infinite;
+}
+
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(2%, -1%);
+  }
+
+  50% {
+    transform: translate(-1%, 2%);
+  }
+
+  75% {
+    transform: translate(1%, 1%);
+  }
+
+  100% {
+    transform: translate(-2%, -1%);
+  }
+}
+
+/* =========================================
+   TOP LEFT
+   ========================================= */
+
+.top-left {
+  position: absolute;
+  top: 16px;
+  left: 26px;
+  color: rgba(245, 236, 211, 0.82);
+  text-shadow: 0 1px 5px #000;
+  letter-spacing: 0.6px;
+  z-index: 5;
+}
+
+/* Hide the extra top-left branding */
+.top-left .shop-name,
+.top-left .established {
+  display: none;
+
+}
+
+.shop-name {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.established {
+  margin-top: 5px;
+  font-size: 7px;
+  opacity: 0.78;
+  letter-spacing: 0.7px;
+}
+
+/* =========================================
+   TOP RIGHT
+   ========================================= */
+
+.top-right {
+  position: absolute;
+  top: 16px;
+  right: 27px;
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 18px;
+
+  z-index: 5;
+}
+
+.top-control {
+  width: 44px;
+
+  color: rgba(245, 236, 211, 0.84);
+
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* =========================================
+   AMBIENCE VOLUME CONTROL
+   ========================================= */
+
+.ambience-wrapper {
+  width: 100px;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+}
+
+/* Speaker + slider same horizontal line */
+
+.ambience-volume-row {
+  width: 100%;
+
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+}
+
+/* =========================================
+   AMBIENCE SPEAKER BUTTON
+   ========================================= */
+
+.ambience-icon-button {
+  width: 25px;
+  height: 25px;
+
+  flex-shrink: 0;
+
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 15px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition: transform 0.15s ease;
+}
+
+.ambience-icon-button:hover {
+  transform: scale(1.08);
+}
+
+/* =========================================
+   AMBIENCE SLIDER
+   ========================================= */
+
+.ambience-wrapper .ambience-slider {
+  width: 45px !important;
+  min-width: 45px !important;
+  max-width: 45px !important;
+
+  height: 4px;
+
+  margin: 0;
+  padding: 0;
+
+  appearance: none;
+  -webkit-appearance: none;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: #5b4634;
+
+  cursor: pointer;
+}
+
+/* Chrome / Edge track */
+
+.ambience-slider::-webkit-slider-runnable-track {
+  width: 45px;
+  height: 4px;
+
+  border-radius: 10px;
+
+  background: #5b4634;
+}
+
+/* Chrome / Edge thumb */
+
+.ambience-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 10px;
+  height: 10px;
+
+  margin-top: -3px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #d7bd91;
+
+  cursor: pointer;
+}
+
+/* Firefox track */
+
+.ambience-slider::-moz-range-track {
+  width: 45px;
+  height: 4px;
+
+  border-radius: 10px;
+
+  background: #5b4634;
+}
+
+/* Firefox thumb */
+
+.ambience-slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #d7bd91;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   AMBIENCE LABEL
+   ========================================= */
+
+.ambience-wrapper .control-label {
+  margin-top: 2px;
+
+  font-size: 7px;
+  letter-spacing: 0.65px;
+
+  color: rgba(245, 236, 211, 0.82);
+
+  text-shadow: 0 1px 5px #000;
+
+  text-transform: uppercase;
+}
+
+/* =========================================
+   NORMAL TOP CONTROL ICON
+   ========================================= */
+
+.icon {
+  width: 39px;
+  height: 39px;
+
+  margin: auto;
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  border-radius: 10px;
+
+  background: rgba(9, 8, 7, 0.52);
+
+  display: grid;
+  place-items: center;
+
+  font-size: 17px;
+
+  backdrop-filter: blur(5px);
+
+  transition: 0.2s ease;
+}
+
+.top-control:hover .icon {
+  background: rgba(20, 18, 15, 0.75);
+
+  border-color: rgba(255, 235, 195, 0.34);
+
+  transform: translateY(-1px);
+}
+
+.control-label {
+  margin-top: 6px;
+
+  font-size: 7px;
+  letter-spacing: 0.65px;
+
+  text-shadow: 0 1px 5px #000;
+
+  text-transform: uppercase;
+}
+
+/* =========================================
+   RADIO PLAYER
+   ========================================= */
+
+.radio-player {
+  position: absolute;
+
+  left: 50%;
+  bottom: 44px;
+
+  transform: translateX(-50%);
+
+  width: min(445px, calc(100vw - 32px));
+
+  min-height: 88px;
+
+  padding: 13px 16px;
+
+  display: grid;
+
+  grid-template-columns: 50px 1fr auto;
+
+  align-items: center;
+
+  gap: 12px;
+
+  border-radius: 11px;
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+
+  background: rgba(12, 11, 10, 0.88);
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.38);
+
+  backdrop-filter: blur(9px);
+
+  color: #eee3cf;
+
+  z-index: 5;
+}
+
+.radio-icon {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 5px;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  display: grid;
+  place-items: center;
+
+  background: #1a1713;
+
+  font-size: 25px;
+}
+
+.radio-info {
+  min-width: 0;
+}
+
+.radio-title {
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.7px;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.song {
+  margin-top: 7px;
+
+  font-size: 8px;
+
+  opacity: 0.82;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+.artist {
+  margin-top: 4px;
+
+  font-size: 7px;
+
+  opacity: 0.55;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+}
+
+/* =========================================
+   RADIO BUTTONS
+   ========================================= */
+
+.controls {
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+}
+
+.play-btn,
+.skip-btn {
+  border: 0;
+
+  background: transparent;
+
+  color: #f3ead8;
+
+  cursor: pointer;
+
+  font-size: 17px;
+
+  padding: 3px;
+
+  transition: transform 0.15s ease;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+.play-btn {
+  width: 34px;
+  height: 34px;
+
+  border-radius: 50%;
+
+  background: rgba(240, 228, 205, 0.95);
+
+  color: #302a22;
+
+  font-size: 15px;
+}
+
+.skip-btn:hover,
+.play-btn:hover {
+  transform: scale(1.06);
+}
+
+/* =========================================
+   RADIO VOLUME
+   ========================================= */
+
+.volume {
+  display: flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  margin-left: 2px;
+}
+
+.volume-icon {
+  font-size: 12px;
+
+  opacity: 0.8;
+}
+
+.volume input[type="range"] {
+  width: 98px;
+
+  accent-color: #d2c2a4;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   BOTTOM NOTE
+   ========================================= */
+
+.bottom-note {
+  position: absolute;
+
+  left: 50%;
+  bottom: 15px;
+
+  transform: translateX(-50%);
+
+  color: rgba(231, 218, 193, 0.52);
+
+  font-size: 8px;
+
+  letter-spacing: 1px;
+
+  white-space: nowrap;
+
+  text-shadow: 0 1px 5px #000;
+
+  z-index: 4;
+}
+
+/* =========================================
+   TOAST
+   ========================================= */
+
+.toast {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -50%);
+
+  padding: 10px 15px;
+
+  border-radius: 7px;
+
+  background: rgba(12, 11, 10, 0.88);
+
+  color: #eee3cf;
+
+  font-size: 11px;
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition: opacity 0.2s;
+
+  z-index: 20;
+
+  text-align: center;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  backdrop-filter: blur(8px);
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* =========================================
+   STEAM
+   ========================================= */
+
+#steamCanvas {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 3;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 600px) {
+
+  .top-left {
+    left: 14px;
+    top: 12px;
+  }
+
+  .top-right {
+    right: 12px;
+    top: 12px;
+
+    gap: 8px;
+  }
+
+  .top-control {
+    width: 40px;
+  }
+
+  .icon {
+    width: 35px;
+    height: 35px;
+
+    border-radius: 8px;
+  }
+
+  .control-label {
+    font-size: 6px;
+  }
+
+  /* Smaller ambience on mobile */
+
+  .ambience-wrapper {
+    width: 85px;
+  }
+
+  .ambience-volume-row {
+    gap: 4px;
+  }
+
+  .ambience-wrapper .ambience-slider {
+    width: 35px !important;
+    min-width: 35px !important;
+    max-width: 35px !important;
+  }
+
+  .ambience-slider::-webkit-slider-runnable-track {
+    width: 35px;
+  }
+
+  .ambience-slider::-moz-range-track {
+    width: 35px;
+  }
+
+  .radio-player {
+    bottom: 35px;
+
+    min-height: 82px;
+
+    padding: 11px;
+
+    grid-template-columns: 42px 1fr;
+
+    gap: 10px;
+  }
+
+  .radio-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .controls {
+    grid-column: 1 / -1;
+
+    justify-content: center;
+
+    gap: 24px;
+
+    padding-top: 2px;
+  }
+
+  .volume {
+    margin-left: 8px;
+  }
+
+  .bottom-note {
+    bottom: 10px;
+
+    font-size: 7px;
+  }
+}
+
+    ===========================
+    /* =========================================================
+   MOBILE-ONLY LAYOUT
+   Desktop / Laptop layout remains unchanged
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+  /* Main scene */
+  .scene {
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* -------------------------------------------------------
+     MOBILE IMAGE
+     Full image visible - NO CROP
+     ------------------------------------------------------- */
+
+  .scene-image {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    top: 115px;
+    bottom: 145px;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: fill;
+    object-position: center;
+
+    display: block;
+  }
+
+  /* -------------------------------------------------------
+     TOP CONTROLS
+     ------------------------------------------------------- */
+
+  .top-left {
+    display: none;
+  }
+
+  .top-right {
+    position: absolute;
+
+    top: 65px;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    padding: 0 18px;
+
+    gap: 0;
+
+    z-index: 10;
+  }
+
+  /* Ambience */
+  .ambience-wrapper {
+    width: auto;
+    min-width: 90px;
+    align-items: flex-start;
+  }
+
+  .ambience-volume-row {
+    justify-content: flex-start;
+  }
+
+  /* Share */
+  .top-right > .top-control {
+    width: 52px;
+  }
+
+  /* -------------------------------------------------------
+     RADIO PLAYER
+     ------------------------------------------------------- */
+
+  .radio-player {
+    position: absolute;
+
+    left: 10px;
+    right: 10px;
+    bottom: 25px;
+
+    transform: none;
+
+    width: auto;
+    min-height: 82px;
+
+    padding: 10px;
+
+    z-index: 15;
+  }
+
+  /* -------------------------------------------------------
+     BOTTOM NOTE
+     ------------------------------------------------------- */
+
+  .bottom-note {
+    display: none;
+  }
+
+  /* -------------------------------------------------------
+     STEAM
+     ------------------------------------------------------- */
+
+  #steamCanvas {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 4;
+
+    pointer-events: none;
+  }
+}
