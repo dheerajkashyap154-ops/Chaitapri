@@ -56,9 +56,9 @@ export const SteamCanvas: React.FC = () => {
     x: 465,
     y: 858,
     spread: 16,
-    rise: 110,
-    size: 12,
-    density: 12,
+    rise: 130,
+    size: 24,
+    density: 45,
   },
 
   // Large foreground kettle
@@ -76,11 +76,11 @@ export const SteamCanvas: React.FC = () => {
 {
   name: 'customer-glass-left',
   x: 687,
-  y: 1111,
-  spread: 7,
-  rise: 80,
-  size: 7,
-  density: 24,
+  y: 1100,
+  spread: 9,
+  rise: 60,
+  size: 11,
+  density: 25,
 },
 
 // Right customer glass — steam from the TOP/RIM of glass
@@ -88,10 +88,10 @@ export const SteamCanvas: React.FC = () => {
   name: 'customer-glass-right',
   x: 791,
   y: 1118,
-  spread: 7,
+  spread: 10,
   rise: 60,
-  size: 7,
-  density: 14,
+  size: 9,
+  density: 25,
 },
 ];
     interface SteamParticle {
@@ -469,7 +469,7 @@ export const SteamCanvas: React.FC = () => {
       systems.forEach(
         ({ emitter, particles }) => {
           particles.forEach((p) => {
-            p.t += dt;
+            p.t += dt*1.5;
 
             if (p.t < 0) return;
 

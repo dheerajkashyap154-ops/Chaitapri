@@ -8,7 +8,7 @@ export const ShareButton: React.FC<ShareButtonProps> = ({ onNotify }) => {
   const handleShare = async () => {
     const shareData = {
       title: 'Kashyap Tea Stall — Chai Radio',
-      text: 'Chai peene aaoge? ☕',
+      text: 'Chai peene chalein? ☕',
       url: window.location.href,
     };
 

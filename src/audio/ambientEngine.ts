@@ -18,12 +18,12 @@ class ChaiTapriAmbienceEngine {
   private sourceForTheme(theme: typeof this.theme): string {
     switch (theme) {
       case 'monsoon_chai':
-        return '/audio/teashop-ambience.mp3';
+        return '/audio/highway-sound.mp3';
       case 'busy_roadside':
         return '/audio/highway-sound.mp3';
       case 'night_tapri':
       default:
-        return '/audio/teashop-ambience.mp3';
+        return '/audio/highway-sound.mp3';
     }
   }
 
@@ -48,9 +48,9 @@ class ChaiTapriAmbienceEngine {
     audio.preload = 'auto';
     audio.volume = this.volume;
     audio.addEventListener('error', () => {
-      if (src !== '/audio/teashop-ambience.mp3') {
-        // Fallback to existing teashop-ambience.mp3
-        audio.src = '/audio/teashop-ambience.mp3';
+      if (src !== '/audio/highway-sound.mp3') {
+        // Fallback to existing highway-sound.mp3
+        audio.src = '/highway-sound.mp3';
         audio.load();
         void audio.play().catch(() => {});
       }

@@ -6,11 +6,13 @@ interface RadioPlayerProps {
   currentTrack: RadioTrack | null;
   volume: number;
   isMuted: boolean;
-
   onTogglePlay: () => void;
   onNext: () => void;
   onPrev: () => void;
   onVolumeChange: (volume: number) => void;
+
+  // Mute / Unmute
+  onToggleMute: () => void;
 
     // NEW
   currentTime: number;
@@ -45,12 +47,14 @@ export const RadioPlayer: React.FC<
   volume,
   isMuted,
   onTogglePlay,
+  onToggleMute,
   onNext,
   onPrev,
   onVolumeChange,
   currentTime,
   duration,
   onSeek,
+ 
 }) => {
   const isPlaying =
     status === 'PLAYING';
@@ -61,7 +65,7 @@ export const RadioPlayer: React.FC<
 
   const artist =
     currentTrack?.author ||
-    'Kashyap Tea Stall';
+    'Dheeraj Kashyap';
 
   const thumbnail =
     currentTrack?.id
@@ -183,7 +187,7 @@ export const RadioPlayer: React.FC<
               "
               onError={(e) => {
                 e.currentTarget.src =
-                  '/chaiTapri.svg';
+                  '/chaiTapri.png';
               }}
             />
 
@@ -275,7 +279,7 @@ export const RadioPlayer: React.FC<
                   border-[#a87a4e]/30
                   bg-[#8b5e34]/15
 
-                  px-1.5
+                  px-1
                   py-[1px]
 
                   text-[6px]
@@ -291,7 +295,7 @@ export const RadioPlayer: React.FC<
           <div
             className="
               truncate
-              text-[14px]
+              text-[10px]
               font-bold
               tracking-tight
               text-[#f1e6d4]
@@ -327,8 +331,8 @@ export const RadioPlayer: React.FC<
 
             <span
               className="
-                min-w-[22px]
-                text-[6px]
+                min-w-[5px]
+                text-[10px]
                 text-[#89715a]
               "
             >
@@ -338,7 +342,7 @@ export const RadioPlayer: React.FC<
             <div
               className="
                 relative
-                h-[3px]
+                h-[5px]
                 flex-1
 
                 cursor-pointer
@@ -387,7 +391,7 @@ export const RadioPlayer: React.FC<
                   rounded-full
 
                   transition-[width]
-                  duration-150
+                  duration-160
 
                   bg-gradient-to-r
                   from-[#9b7047]
@@ -428,7 +432,7 @@ export const RadioPlayer: React.FC<
               className="
                 min-w-[22px]
                 text-right
-                text-[6px]
+                text-[10px]
                 text-[#89715a]
               "
             >
@@ -517,8 +521,8 @@ export const RadioPlayer: React.FC<
             }
             className="
               flex
-              h-[52px]
-              w-[52px]
+              h-[35px]
+              w-[35px]
 
               items-center
               justify-center
@@ -638,11 +642,7 @@ export const RadioPlayer: React.FC<
         >
           <button
             type="button"
-            onClick={() =>
-              onVolumeChange(
-                isMuted ? 0.7 : 0
-              )
-            }
+            onClick={onToggleMute}
             title={
               isMuted
                 ? 'Unmute'

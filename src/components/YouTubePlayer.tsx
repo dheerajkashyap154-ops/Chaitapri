@@ -108,7 +108,7 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
           'Purana Gaana (Retro Classic)',
         author:
           data?.author ||
-          'Radio Chai Tapri',
+          'Dheeraj Kashyap',
         index: currentIndex,
       };
 

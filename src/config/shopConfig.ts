@@ -17,33 +17,6 @@ export const DEFAULT_CONFIG: ShopConfig = {
   ambienceTheme: 'night_tapri',
 };
 
-export const PLAYLIST_PRESETS: PlaylistPreset[] = [
-  {
-    id: 'PLgzTt0k8mXzEk586ze4EqCNx562PEaSrn',
-    title: 'Purani Yaadein (Golden Retro Radio)',
-    desc: 'RD Burman, Kishore Kumar, Lata & classic soulful hits',
-    tag: 'Classic 70s-90s',
-  },
-  {
-    id: 'PL3-sRm8xAzY-vPh3IDL_eEHQqZ_L31jA3',
-    title: 'Tapri Lo-Fi & Midnight Chai',
-    desc: 'Relaxing ambient Indian lo-fi beats with soft street vibes',
-    tag: 'Midnight Lo-Fi',
-  },
-  {
-    id: 'PLvK86Q9QkPzPjM3Lz-BqkZ7-7fK0bYxWk',
-    title: 'Monsoon Chai Acoustic Melodies',
-    desc: 'Soft acoustic guitar & unplugged Hindi favorites',
-    tag: 'Acoustic / Rain',
-  },
-  {
-    id: 'PLB3666DE930FFDE57',
-    title: 'Old Delhi Ghazals & Sufi Evenings',
-    desc: 'Jagjit Singh, Nusrat Fateh Ali Khan & soothing melodies',
-    tag: 'Ghazal & Sufi',
-  },
-];
-
 export function loadConfig(): ShopConfig {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);

@@ -110,6 +110,10 @@ export default function App() {
     }); 
   }, [unlockAudio, showToast]); 
  
+  const handleToggleMute = useCallback(() => {
+  setIsMuted((prev) => !prev);
+  }, []);
+
   const handleNextTrack = useCallback(() => { 
   unlockAudio(); 
   ambientEngine.playRadioTuningStatic(); 
@@ -223,12 +227,14 @@ const handleSeek = useCallback(
         volume={radioVolume} 
         isMuted={isMuted} 
         onTogglePlay={handleTogglePlay} 
+        onToggleMute={handleToggleMute}
         onNext={handleNextTrack} 
         onPrev={handlePrevTrack} 
         onVolumeChange={handleVolumeChange} 
         currentTime={currentTime}
         duration={duration}
         onSeek={handleSeek}
+        
       /> 
  
       {/* 7. Bottom Chai Note */} 
